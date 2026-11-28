@@ -9,7 +9,7 @@
 // case library are folded behind a click, in full, with their ids. The scripts (the Fall Kit block and the page module)
 // and every inline handler are kept byte for byte. The old styles are kept for the old content only, scoped under
 // .legacy. Every number is read here from the code and records. The mutation gate runs in CI on every push, but its counts
-// are not saved in this repository, so the page says so in red instead of showing one.
+// are not saved in this repository, so the page says so in gold (waiting: not done, not failed) instead of showing one.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,7 +57,7 @@ const gated = [...ci.matchAll(/witness\.mjs mutate (\S+\.mjs)/g)].map((m) => m[1
 const receipts = [
   { n: `<span class="now">${testsAll}</span><span class="was" style="font-size:.42em"> tests</span>`, lab: `of the rules, the dates, the child support sums and the cases. They run on GitHub's machines on every change.`, src: 'divorce.test.mjs', what: 'the tests' },
   { n: `<span class="now">${gated.length}</span><span class="was" style="font-size:.42em"> files</span>`, lab: `that work out the answers are broken on purpose on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
-  { n: '<span class="bad">0</span>', lab: 'gate results saved here. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
+  { n: '<span class="wait">0</span>', lab: 'gate results saved here. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 const PARTS = [
@@ -122,7 +122,7 @@ ${kitBlock}
 <body>
 <main id="top">
 <header class="hero">
-  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, red for what is not saved yet."></canvas>
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, gold for what is not saved yet."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">UK divorce help, on your own device</p>
