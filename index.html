@@ -1,64 +1,225 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>divorcerbot · UK divorce self-help (England & Wales, Scotland, NI)</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b2330">
 <style>
-  :root{
-    --bg:#0f1319; --panel:#161c26; --panel2:#1c2430; --ink:#e8edf4; --dim:#9aa7b8; --line:#28313f;
-    --acc:#6ea8fe; --good:#5fd0a6; --warn:#e6b566; --bad:#e0728a; --law:#c3a6ff;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --r:14px;
-  }
-  @media (prefers-color-scheme:light){:root{--bg:#f4f6fa;--panel:#fff;--panel2:#f0f3f8;--ink:#16202c;--dim:#5a6676;--line:#e2e8f0;--acc:#2f6fe0;--good:#0e8f63;--warn:#a5610f;--bad:#c23b57;--law:#6b45c9;}}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 96px}
-  h1{font-size:2rem;margin:0 0 2px;letter-spacing:-.02em}
-  h1 .bot{color:var(--acc)}
-  .sub{color:var(--dim);margin:0 0 18px}
-  h2{font-size:1.02rem;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:30px 0 12px;font-weight:600}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
-  .banner{border-left:4px solid var(--warn);background:var(--panel2)}
-  .safety{border-left:4px solid var(--bad)}
-  label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
-  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 12px;font:inherit}
-  textarea{min-height:120px;resize:vertical;font-size:.95rem}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media (max-width:560px){.row{grid-template-columns:1fr}}
-  button{background:var(--acc);color:#08111f;border:0;border-radius:10px;padding:11px 18px;font:600 1rem inherit;cursor:pointer;margin-top:12px}
-  button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
-  button:disabled{opacity:.5;cursor:progress}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 11px;margin:3px 4px 0 0}
-  .cb{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:.95rem;color:var(--ink)}
-  .cb input{width:auto;margin-top:4px}
-  .out{white-space:pre-wrap}
-  .arg{border:1px solid var(--line);border-left:3px solid var(--law);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--panel2)}
-  .arg h3{margin:0 0 6px;font-size:1.05rem;color:var(--law)}
-  .cite{font-family:var(--mono);font-size:.82rem;color:var(--acc)}
-  .cite a{color:var(--acc)}
-  .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:10px}
-  .cp{color:var(--warn)} .ev{color:var(--good)}
-  details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:10px 0;background:var(--panel)}
-  details[open]{padding-bottom:12px}
-  summary{cursor:pointer;padding:12px 0;font-weight:600}
-  .k{font-family:var(--mono);color:var(--good)}
-  .big{font-size:1.9rem;font-weight:700}
-  a{color:var(--acc)}
-  .muted{color:var(--dim);font-size:.9rem}
-  .drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--panel2);margin-top:6px}
-  .drop.over{border-color:var(--acc);background:var(--panel)}
-  #dlBar{height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;margin-top:10px;overflow:hidden;display:none}
-  #dlFill{height:100%;width:0;background:var(--acc);transition:width .25s}
-  .frow{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;margin:6px 0;font-size:.85rem}
-  .frow .x{background:transparent;border:0;color:var(--bad);cursor:pointer;font-size:1.15rem;line-height:1;margin:0;padding:0 6px}
-  .frow .x:hover{color:var(--acc)}
-  nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px 0;padding:8px 18px;display:flex;gap:14px;overflow-x:auto;font-size:.85rem;z-index:5}
-  nav.toc a{color:var(--dim);text-decoration:none;white-space:nowrap}
-  nav.toc a:hover{color:var(--acc)}
-  .pill{display:inline-block;font-size:.7rem;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--dim);margin-left:6px}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only (scope() from the house standard) */
+.legacy{--bg:#0f1319; --panel:#161c26; --panel2:#1c2430; --ink:#e8edf4; --dim:#9aa7b8; --line:#28313f; --acc:#6ea8fe; --good:#5fd0a6; --warn:#e6b566; --bad:#e0728a; --law:#c3a6ff; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --r:14px;}
+.legacy .wrap{max-width:900px;margin:0 auto;padding:24px 18px 96px}
+.legacy .sub{color:var(--dim);margin:0 0 18px}
+.legacy h2{font-size:1.02rem;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:30px 0 12px;font-weight:600}
+.legacy .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+.legacy .banner{border-left:4px solid var(--warn);background:var(--panel2)}
+.legacy .safety{border-left:4px solid var(--bad)}
+.legacy label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
+.legacy input,.legacy select,.legacy textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 12px;font:inherit}
+.legacy textarea{min-height:120px;resize:vertical;font-size:.95rem}
+.legacy .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.legacy .row{grid-template-columns:1fr}}
+.legacy button{background:var(--acc);color:#08111f;border:0;border-radius:10px;padding:11px 18px;font:600 1rem inherit;cursor:pointer;margin-top:12px}
+.legacy button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.legacy button:disabled{opacity:.5;cursor:progress}
+.legacy .chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 11px;margin:3px 4px 0 0}
+.legacy .cb{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:.95rem;color:var(--ink)}
+.legacy .cb input{width:auto;margin-top:4px}
+.legacy .out{white-space:pre-wrap}
+.legacy .arg{border:1px solid var(--line);border-left:3px solid var(--law);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--panel2)}
+.legacy .arg h3{margin:0 0 6px;font-size:1.05rem;color:var(--law)}
+.legacy .cite{font-family:var(--mono);font-size:.82rem;color:var(--acc)}
+.legacy .cite a{color:var(--acc)}
+.legacy .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:10px}
+.legacy .cp{color:var(--warn)}
+.legacy .ev{color:var(--good)}
+.legacy details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:10px 0;background:var(--panel)}
+.legacy details[open]{padding-bottom:12px}
+.legacy summary{cursor:pointer;padding:12px 0;font-weight:600}
+.legacy .k{font-family:var(--mono);color:var(--good)}
+.legacy .big{font-size:1.9rem;font-weight:700}
+.legacy a{color:var(--acc)}
+.legacy .muted{color:var(--dim);font-size:.9rem}
+.legacy .drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--panel2);margin-top:6px}
+.legacy .drop.over{border-color:var(--acc);background:var(--panel)}
+#dlBar{height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;margin-top:10px;overflow:hidden;display:none}
+#dlFill{height:100%;width:0;background:var(--acc);transition:width .25s}
+.legacy .frow{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;margin:6px 0;font-size:.85rem}
+.legacy .frow .x{background:transparent;border:0;color:var(--bad);cursor:pointer;font-size:1.15rem;line-height:1;margin:0;padding:0 6px}
+.legacy .frow .x:hover{color:var(--acc)}
+.legacy .pill{display:inline-block;font-size:.7rem;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--dim);margin-left:6px}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;padding:18px 0 4px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(174,190,203,.18);border-radius:999px;color:var(--soft);text-decoration:none;font:500 .88rem var(--mono,'JetBrains Mono',monospace)}
+.jump a:hover,.jump a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.cards-now .card{margin:0 0 12px}
+.glass .legacy .card{max-width:none}.glass .legacy .was-h1{font-size:1.3rem;margin:4px 0}
+.legacy .row>*,.legacy [style*="display:flex"]>*{min-width:0}.legacy [style*="display:flex"]{flex-wrap:wrap}
+.legacy table{table-layout:fixed;width:100%}.legacy td,.legacy th{overflow-wrap:anywhere}
+.legacy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px}
+details.fold>.legacy>h2:first-of-type{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
 </style>
 <!-- FALL_KIT_BEGIN v1 · DO NOT EDIT THIS BLOCK MANUALLY -->
 <script>
@@ -1051,51 +1212,64 @@
 <!-- FALL_KIT_END v1 -->
 </head>
 <body>
-<div class="wrap">
-  <h1>divorcer<span class="bot">bot</span></h1>
-  <p class="sub">UK divorce self-help · England &amp; Wales · Scotland · Northern Ireland · <span class="pill">not a lawyer</span></p>
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, red for what is not saved yet."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">UK divorce help, on your own device</p>
+    <h1>Understand your divorce. <em>Then get advice for less.</em></h1>
+    <p class="lede reveal">divorcerbot helps you check if you can apply, work out your dates, and estimate child maintenance under UK law. It runs on your device, and every rule has its source. It is not a lawyer.</p>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">56 tests · 3 files broken on purpose on every change · point at the crystal</p>
+</header>
 
-  <nav class="toc">
-    <a href="#how">How it works</a><a href="#start">Start</a><a href="#timeline">Timeline</a>
-    <a href="#cms">Child maintenance</a><a href="#strategy">Case strategy</a><a href="#ai">Analyse your data</a>
-    <a href="#advice">Get advice</a><a href="#library">Case library</a>
-  </nav>
+<div class="wrap"><nav class="jump" aria-label="On this page"><a href="#how">How it works</a><a href="#start">Start</a><a href="#timeline">Timeline</a><a href="#cms">Child maintenance</a><a href="#strategy">Case strategy</a><a href="#ai">Analyse your data</a><a href="#advice">Get advice</a><a href="#library">Case library</a></nav></div>
 
-  <div class="card banner">
+<section class="pad" id="first">
+  <div class="wrap">
+    <div class="legacy cards-now reveal"><div class="card banner" id="not-advice"><strong>This is not legal advice.</strong> divorcerbot gives general information and works out sums from the figures you enter. It cannot know your situation, and it can be wrong for your case. It helps you understand the law and prepare, so you can get real advice for less. See <a href="#advice">your route to advice</a>.</div>
+<details class="fold"><summary>The full notice, word for word</summary><div class="legacy"><div class="card banner">
     <strong>This is not legal advice.</strong> divorcerbot gives general legal information and does deterministic
     calculations from figures you enter. It cannot know your circumstances and can be wrong for your case. It is a
     tool to help you <em>understand the law and prepare</em> so you can get real advice affordably — see
     <a href="#advice">Your route to advice</a>.
-  </div>
-  <div class="card safety">
+  </div></div></details>
+<div class="card safety">
     🛟 <strong>If you are in danger or experiencing domestic abuse</strong>, your safety comes first. Free, 24/7,
     confidential: <strong>0808 2000 247</strong> (Refuge National Domestic Abuse Helpline). Emergency: <strong>999</strong>
     (if you can’t speak, dial 999 then press <strong>55</strong> from a mobile). Abuse can exempt you from mediation and may qualify you for legal aid.
+  </div></div>
   </div>
+</section>
 
-  <!-- HOW IT WORKS -->
-  <h2 id="how">How it works</h2>
-  <div class="card">
-    <p>Two engines, deliberately separate:</p>
-    <p>🔒 <strong>Deterministic engines (in your browser).</strong> Eligibility, the divorce timeline, the Child
-    Maintenance calculation, the s.25 financial factors and the case-law strategy all run as plain code on your
-    device. <strong>No data leaves your browser.</strong> Same inputs → same answer, every time — because the law and
-    the CMS formula are rules, not opinions. Every figure and case is sourced (see <a href="#library">Case library</a>).</p>
-    <p>🧠 <strong>The AI analyser (your choice of engine).</strong> To pour in the messy pile of a real divorce —
-    emails, statements, a jumble of facts — you choose how it’s read:</p>
-    <ul>
-      <li><strong>WebLLM (fully local)</strong> — a model runs <em>inside your browser</em>. Nothing is uploaded.
-      Best for private “doc only” work: organising, summarising, first-pass sorting of sensitive material.</li>
-      <li><strong>Bring Your Own Key (Claude or any provider)</strong> — paste <em>your own</em> API key and the
-      analysis runs on that provider under your account, for heavier reasoning. The key is stored only on this
-      device; your data goes only to the provider you choose. divorcerbot never has a key of its own.</li>
-    </ul>
-    <p>Either way the AI is <strong>grounded in the verified corpus above</strong> — it is instructed to use only the
-    real, cited authorities in this tool, to stay even-handed (every argument gets its counter-argument), to keep any
-    child’s welfare paramount, and never to invent case law. It is a drafting aid, still not advice.</p>
+<section class="pad" id="receipts">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">56</span><span class="was" style="font-size:.42em"> tests</span></div><div class="lab">of the rules, the dates, the child support sums and the cases. They run on GitHub's machines on every change.</div><a class="src" href="divorce.test.mjs">receipt: the tests ↗</a></div><div class="stat reveal"><div class="n"><span class="now">3</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">that work out the answers are broken on purpose on every change. 13 breaks may be left, each with a written reason.</div><a class="src" href="witness.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved here. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
   </div>
+</section>
 
-  <!-- START: jurisdiction + eligibility -->
+<section class="pad alt" id="start-now">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Pick where you live, and press <b>Check eligibility</b> in the box below.</li>
+      <li>Enter the date your application was issued, and see your dates.</li>
+      <li>Work out what child support may be. Then read <a href="#advice">your route to advice</a>.</li>
+    </ol>
+    <p class="sub reveal">All of it runs here, in your browser. Nothing you type is sent.</p>
+  </div>
+</section>
+
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, in your browser</p>
+    <div class="glass"><div class="legacy"><p class="was-h1"><b>divorcer<span class="bot">bot</span></b></p>
+  <p class="sub">UK divorce self-help · England &amp; Wales · Scotland · Northern Ireland · <span class="pill">not a lawyer</span></p>
+<!-- START: jurisdiction + eligibility -->
   <h2 id="start">Start — where, and can you apply?</h2>
   <div class="card">
     <div class="row">
@@ -1117,8 +1291,7 @@
     <button onclick="doEligibility()">Check eligibility</button>
     <div id="eligOut"></div>
   </div>
-
-  <!-- TIMELINE -->
+<!-- TIMELINE -->
   <h2 id="timeline">Timeline (England &amp; Wales)</h2>
   <div class="card">
     <p class="muted">No-fault since 6 April 2022. From the application being issued: <strong>20 weeks</strong> to the
@@ -1128,8 +1301,7 @@
     <button onclick="doTimeline()">Work out my dates</button>
     <div id="tlOut"></div>
   </div>
-
-  <!-- CMS -->
+<!-- CMS -->
   <h2 id="cms">Child maintenance estimate</h2>
   <div class="card">
     <p class="muted">Standard CMS (2012 scheme) formula. An estimate — confirm on the
@@ -1145,9 +1317,76 @@
     <label class="cb"><input type="checkbox" id="benefits"> Paying parent receives qualifying benefits</label>
     <button onclick="doCms()">Estimate</button>
     <div id="cmsOut"></div>
+  </div></div></div>
   </div>
+</section>
 
-  <!-- CASE STRATEGY (deterministic) -->
+<section class="pad" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Three small files, one job each. <b>Each one broken on purpose to test its tests.</b></h2>
+    <div class="stack reveal"><div class="srow" title="divorce.mjs"><div class="d">01</div><div class="nm"><b>The rules</b><span>who can apply, the dates, child support sums, and money matters</span><span class="tag cy">31 tests · broken on purpose on every change</span></div></div><div class="srow" title="precedents.mjs"><div class="d">02</div><div class="nm"><b>The cases</b><span>real, cited cases, each with the case against it and the proof it needs</span><span class="tag cy">14 tests · broken on purpose on every change</span></div></div><div class="srow" title="ingest.mjs"><div class="d">03</div><div class="nm"><b>The reader</b><span>reads your files on your device: PDFs, pictures and text</span><span class="tag cy">11 tests · broken on purpose on every change</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">People going through a divorce. <b>And the people who help them.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Someone facing a divorce</b><p>See if you can apply, work out your dates, and what child support may be, in private, on your own device.</p></div><div class="act reveal"><b>Someone getting ready for advice</b><p>Arrive at a lawyer or mediator with your facts in order and the questions that matter. Less paid time.</p></div><div class="act reveal"><b>An advice service</b><p>A first look your client can bring, built on real, cited rules, that you check rather than start from nothing.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>It is not legal advice and it is not a lawyer. It cannot know your circumstances.</p>
+      <p>The child maintenance figure is an estimate. Confirm it on the official government calculator.</p>
+      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>The answers are only as good as the figures you enter. Check them.</p>
+      <p>The law differs in England and Wales, Scotland and Northern Ireland. Pick the right one.</p>
+      <p>The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>What you type stays on your device. The local AI runs in your browser. If you choose your own key for a provider, your data goes only to that provider.</p>
+      <p>The code is open under the MIT licence. It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. Every part of the old page is here, one click away. The two warning cards stay in view.</p>
+      <p>The tools, their scripts and the code were not changed.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>This page was rebuilt to the house standard on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="full">
+  <div class="wrap">
+    <p class="kline reveal">Every detail is still here</p>
+    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+<details class="fold" id="fold-how"><summary>How it works</summary><div class="legacy"><!-- HOW IT WORKS -->
+  <h2 id="how">How it works</h2>
+  <div class="card">
+    <p>Two engines, deliberately separate:</p>
+    <p>🔒 <strong>Deterministic engines (in your browser).</strong> Eligibility, the divorce timeline, the Child
+    Maintenance calculation, the s.25 financial factors and the case-law strategy all run as plain code on your
+    device. <strong>No data leaves your browser.</strong> Same inputs → same answer, every time — because the law and
+    the CMS formula are rules, not opinions. Every figure and case is sourced (see <a href="#library">Case library</a>).</p>
+    <p>🧠 <strong>The AI analyser (your choice of engine).</strong> To pour in the messy pile of a real divorce —
+    emails, statements, a jumble of facts — you choose how it’s read:</p>
+    <ul>
+      <li><strong>WebLLM (fully local)</strong> — a model runs <em>inside your browser</em>. Nothing is uploaded.
+      Best for private “doc only” work: organising, summarising, first-pass sorting of sensitive material.</li>
+      <li><strong>Bring Your Own Key (Claude or any provider)</strong> — paste <em>your own</em> API key and the
+      analysis runs on that provider under your account, for heavier reasoning. The key is stored only on this
+      device; your data goes only to the provider you choose. divorcerbot never has a key of its own.</li>
+    </ul>
+    <p>Either way the AI is <strong>grounded in the verified corpus above</strong> — it is instructed to use only the
+    real, cited authorities in this tool, to stay even-handed (every argument gets its counter-argument), to keep any
+    child’s welfare paramount, and never to invent case law. It is a drafting aid, still not advice.</p>
+  </div></div></details>
+<details class="fold" id="fold-strategy"><summary>Case strategy — cited arguments (England &amp; Wales)</summary><div class="legacy"><!-- CASE STRATEGY (deterministic) -->
   <h2 id="strategy">Case strategy — cited arguments (England &amp; Wales)</h2>
   <div class="card">
     <p class="muted">Tick what applies. This maps your facts to the real, cited authorities — each with its
@@ -1163,9 +1402,8 @@
     </div>
     <button onclick="doStrategy()">Build the arguments</button>
     <div id="stratOut"></div>
-  </div>
-
-  <!-- AI ANALYSER -->
+  </div></div></details>
+<details class="fold" id="fold-ai"><summary>Analyse your data (AI)</summary><div class="legacy"><!-- AI ANALYSER -->
   <h2 id="ai">Analyse your data (AI)</h2>
   <div class="card">
     <p class="muted">Paste the messy pile — a timeline, emails, a witness statement, whatever you have. The analyser
@@ -1209,9 +1447,8 @@
     <button onclick="doAnalyse()" id="analyseBtn">Analyse</button>
     <span id="aiStatus" class="muted"></span>
     <div id="aiOut" class="out"></div>
-  </div>
-
-  <!-- ADVICE -->
+  </div></div></details>
+<details class="fold" id="fold-advice"><summary>Your route to advice — how this levels the field</summary><div class="legacy"><!-- ADVICE -->
   <h2 id="advice">Your route to advice — how this levels the field</h2>
   <div class="card">
     <p>This tool is built to get you from “I can’t afford a lawyer and they can” to <strong>represented, or well-prepared</strong>.
@@ -1240,16 +1477,22 @@
     </ul>
     <p class="muted">On the pension: for anything serious (like an Armed Forces pension) insist on a <strong>PODE
     (Pension on Divorce Expert)</strong> report and a CETV — that is specialist work no self-help tool replaces.</p>
-  </div>
-
-  <!-- CASE LIBRARY -->
+  </div></div></details>
+<details class="fold" id="fold-library"><summary>Case library &amp; sources</summary><div class="legacy"><!-- CASE LIBRARY -->
   <h2 id="library">Case library &amp; sources</h2>
-  <div class="card"><div id="libOut"></div></div>
+  <div class="card"><div id="libOut"></div></div></div></details>
+<details class="fold" id="fold-footer"><summary>The original footer</summary><div class="legacy"><p class="muted" style="margin-top:24px">divorcerbot · sovereign, offline-first, zero-dependency · MIT ·
+  every rule sourced to GOV.UK / legislation.gov.uk. Information, not advice.</p></div></details>
+  </div>
+</section>
 
-  <p class="muted" style="margin-top:24px">divorcerbot · sovereign, offline-first, zero-dependency · MIT ·
-  every rule sourced to GOV.UK / legislation.gov.uk. Information, not advice.</p>
-</div>
-
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">divorcerbot</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Information, not advice.<br><span>›</span> Your safety comes first.</div>
+  </div>
+</footer>
+</main>
 <script type="module">
 import * as D from './divorce.mjs';
 import * as P from './precedents.mjs';
@@ -1469,5 +1712,6 @@ if(localStorage.getItem('db_engine')) $('engine').value=localStorage.getItem('db
 $('engine').onchange();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script type="module" src="page/house.mjs"></script>
 </body>
 </html>
