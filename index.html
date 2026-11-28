@@ -106,6 +106,8 @@ a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);
 .tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
 .tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
 .tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
 @keyframes breathe{50%{opacity:.55}}
 
 /* THE GLASS: it runs here, on the visitor's own device */
@@ -1220,6 +1222,7 @@ ul.walk li{margin:.4em 0}
     <p class="eyebrow reveal">UK divorce help, on your own device</p>
     <h1>Understand your divorce. <em>Then get advice for less.</em></h1>
     <p class="lede reveal">divorcerbot helps you check if you can apply, work out your dates, and estimate child maintenance under UK law. It runs on your device, and every rule has its source. It is not a lawyer.</p>
+    <p class="sub reveal" id="help-now"><b>If you are in danger:</b> call <b>0808 2000 247</b>, free and open 24/7, or <b>999</b> in an emergency. <a href="#first">More help</a>.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">56 tests · 3 files broken on purpose on every change · point at the crystal</p>
 </header>

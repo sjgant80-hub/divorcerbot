@@ -44,3 +44,9 @@ test('house: the not-advice notice and the safety card with the helpline are in 
   assert.ok(open.includes(safety), 'the safety card, word for word, in view');
   assert.match(open, /0808 2000 247/);
 });
+test('house: the helpline and 999 are on the first screen, in the hero, linking to the full safety card', () => {
+  const hero = html.slice(html.indexOf('<header class="hero">'), html.indexOf('</header>'));
+  assert.match(hero, /id="help-now"[\s\S]*?0808 2000 247[\s\S]*?999[\s\S]*?href="#first"/);
+  const safety = legacy.match(/<div class="card safety">[\s\S]*?<\/div>/)[0];
+  for (const fact of ['0808 2000 247', '999', '24/7']) assert.ok(safety.includes(fact), 'the hero says nothing the safety card does not: ' + fact);
+});

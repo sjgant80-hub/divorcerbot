@@ -128,6 +128,7 @@ ${kitBlock}
     <p class="eyebrow reveal">UK divorce help, on your own device</p>
     <h1>Understand your divorce. <em>Then get advice for less.</em></h1>
     <p class="lede reveal">divorcerbot helps you check if you can apply, work out your dates, and estimate child maintenance under UK law. It runs on your device, and every rule has its source. It is not a lawyer.</p>
+    <p class="sub reveal" id="help-now"><b>If you are in danger:</b> call <b>0808 2000 247</b>, free and open 24/7, or <b>999</b> in an emergency. <a href="#first">More help</a>.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files broken on purpose on every change · point at the crystal</p>
 </header>
