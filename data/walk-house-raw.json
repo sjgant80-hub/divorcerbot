@@ -1,0 +1,106 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 3,
+ "chars": 15364,
+ "started": "2026-11-28T20:05:10.708Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 172,
+   "reply": "- \"divorcerbot gives general legal information and does deterministic calculations from figures you enter.\" This statement is unclear. What does \"deterministic calculations\" mean in this context?\n\n- \"The gate's results are not saved in this repository yet, so this page cannot show them.\" This is missing a specific detail: where are the gate's results actually saved?\n\n- \"The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.\" This is unconvincing because it does not provide any information on the accuracy or reliability of the AI analyser.\n\n- \"The code is open under the MIT licence. It is supplied by AI Native Solutions.\" This is missing the version number or date of the code, which would help in understanding its current state."
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 143,
+   "reply": "- \"Every detail is still here\" seems vague. What details are we referring to, and how do they impact the cost or functionality of the product?\n\n- \"Every part in full. One click opens each.\" This is unclear. Does it mean every part of the product can be accessed with one click, or does it refer to the page's structure?\n\n- \"The two engines, deliberately separate:\" This statement is too brief. How do these engines interact, and what are the specific benefits of keeping them separate?\n\n- \"It is a drafting aid, still not advice.\" This is important but could be more detailed. How does the AI ensure it does not provide misleading or incorrect advice?"
+  },
+  {
+   "who": "CFO",
+   "part": 3,
+   "seconds": 143,
+   "reply": "- \"McKenzie friend for support in the room.\" What is a McKenzie friend, and how does it support the litigant-in-person? \n\n- \"for anything serious (like an Armed Forces pension) insist on a PODE (Pension on Divorce Expert) report and a CETV — that is specialist work no self-help tool replaces.\" What exactly is a CETV, and why is it necessary?\n\n- \"The corporate veil was NOT pierced; the result came through ordinary trust law and the inference that he had provided the money.\" Could you explain what a \"purchase-money resulting trust\" is in simpler terms?\n\n- \"The court may afford \"judicious encouragement\" to a third party (e.g. a wealthy family) to provide funds, and may assume resources likely to be made available — but it CANNOT compel a third party, must not apply improper pressure, and must be satisfied the third party would be likely to respond.\" What are the practical implications of this for a litigant trying to secure financial support from a third party?"
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 158,
+   "reply": "- \"3 files broken on purpose on every change\" - This is unclear how it ensures the system's reliability or accuracy. More context on how breaking these files tests the system would be helpful.\n- \"The gate's results are not saved in this repository yet, so this page cannot show them\" - It's not clear what the \"gate\" is or what its purpose is. More explanation would be needed to understand its significance.\n- \"The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.\" - It's unclear how the AI analyser is integrated into the system and how it affects the overall accuracy of the advice provided.\n- \"The code is open under the MIT licence. It is supplied by AI Native Solutions. Support is agreed per deployment, in each deployment's agreement.\" - It's unclear what support is included in the deployment agreement and how it impacts the user's experience or the reliability of the tool."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 143,
+   "reply": "- \"Every detail is still here\" is vague and lacks context. What details are being referred to, and how do they relate to the overall functionality and security of the product?\n\n- \"It will run when the machine is free\" is unclear. What exactly does this mean? Is there a specific time frame or condition under which the local model will run?\n\n- \"Every figure and case is sourced (see Case library)\" is unclear. How can one verify the source of the figures and cases? Is there a way to access the Case library for verification?\n\n- \"It is a drafting aid, still not advice\" is unconvincing. How can users be assured that the AI's output is reliable and does not contain errors or biases?"
+  },
+  {
+   "who": "CTO",
+   "part": 3,
+   "seconds": 138,
+   "reply": "- \"Advocate (the Bar’s pro bono charity) & LawWorks — free representation/clinics.\" This is unclear as to whether these are separate entities or one entity. \n\n- \"On the pension: for anything serious (like an Armed Forces pension) insist on a PODE (Pension on Divorce Expert) report and a CETV — that is specialist work no self-help tool replaces.\" The meaning of \"CETV\" is not defined.\n\n- \"The court may afford \"judicious encouragement\" to a third party (e.g. a wealthy family) to provide funds, and may assume resources likely to be made available — but it CANNOT compel a third party, must not apply improper pressure, and must be satisfied the third party would be likely to respond.\" This is somewhat unconvincing as it does not provide examples or further details on how this works in practice.\n\n- \"divorcerbot · sovereign, offline-first, zero-dependency · MIT ·\" This is missing any information on how the tool actually works or its capabilities."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 162,
+   "reply": "- \"It is not a lawyer\" is unclear. Can you explain what that means in practical terms for users?\n- \"The gate's results are not saved in this repository yet, so this page cannot show them.\" This is confusing. What is the \"gate\" and why can't we see its results?\n- \"The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.\" This is vague. How can users trust the accuracy of the AI if it can be wrong?\n- \"Pick the right one\" for jurisdiction. This is too vague. How do users know which jurisdiction to pick if they are unsure?"
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 134,
+   "reply": "- \"Every part in full. One click opens each.\" This is unclear without context on what \"every part\" refers to.\n\n- \"The key is stored only on this device; your data goes only to the provider you choose.\" This could be more detailed about the security measures in place to protect the data.\n\n- \"Build the arguments\" without further explanation, it's unclear what specific steps or inputs are required.\n\n- \"Your route to advice — how this levels the field\" needs more detail on the specific actions or outputs that help level the field."
+  },
+  {
+   "who": "COO",
+   "part": 3,
+   "seconds": 132,
+   "reply": "- \"Advocate (the Bar’s pro bono charity) & LawWorks — free representation/clinics.\" This is unclear as to how to access these services.\n\n- \"On the pension: for anything serious (like an Armed Forces pension) insist on a PODE (Pension on Divorce Expert) report and a CETV — that is specialist work no self-help tool replaces.\" The meaning of \"CETV\" is not defined.\n\n- \"The Court of Appeal confirmed that internal-relocation disputes are decided by the s.1 Children Act 1989 welfare test (and checklist), the same paramountcy test as any other private-law children question; earlier relocation 'guidance' is a factor to weigh, not a gloss on the welfare test.\" This is unclear about what \"earlier relocation guidance\" refers to.\n\n- \"Primary sources\" without further details or links makes it hard to verify the information."
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 154,
+   "reply": "- \"divorcerbot gives general information and works out sums from the figures you enter. It cannot know your circumstances and can be wrong for your case.\" This is a bit vague. Can you give an example of what might go wrong?\n\n- \"The law differs in England and Wales, Scotland and Northern Ireland. Pick the right one.\" It's not clear how to pick the right one if I'm not familiar with the differences.\n\n- \"The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.\" What does \"drafting aid\" mean in this context?\n\n- \"The code is open under the MIT licence. It is supplied by AI Native Solutions.\" This is good to know, but can you explain what \"AI Native Solutions\" does specifically?"
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 131,
+   "reply": "- \"Every part in full. One click opens each.\" This is vague and doesn't clarify what parts are available or how they are structured.\n\n- \"The two warning cards stay in view.\" It's not clear what these warning cards contain or why they are important.\n\n- \"Every detail is still here\" is unclear without context. It doesn't specify what details are being referred to.\n\n- \"It will run when the machine is free, and what it finds will be shown here.\" This is ambiguous. It's not clear what \"the machine\" refers to or when the analysis will be available."
+  },
+  {
+   "who": "OWNER",
+   "part": 3,
+   "seconds": 145,
+   "reply": "- \"PODE (Pension on Divorce Expert) report and a CETV — that is specialist work no self-help tool replaces.\" The acronym CETV is not defined.\n\n- \"On the pension: for anything serious (like an Armed Forces pension) insist on a PODE (Pension on Divorce Expert) report and a CETV — that is specialist work no self-help tool replaces.\" The term \"insist\" is vague; it's not clear what actions are required.\n\n- \"The corporate veil was NOT pierced; the result came through ordinary trust law and the inference that he had provided the money.\" The phrase \"the inference that he had provided the money\" is unclear without more context.\n\n- \"The court may afford 'judicious encouragement' to a third party (e.g. a wealthy family) to provide funds, and may assume resources likely to be made available — but it CANNOT compel a third party, must not apply improper pressure, and must be satisfied the third party would be likely to respond.\" The term \"judicious encouragement\" is ambiguous and could be better explained."
+  }
+ ],
+ "finished": "2026-11-28T20:34:24.551Z",
+ "snapshotSha256": "a64a3852158324185eddf27b24b30d86eef7ac471dc3a4fa0ec5b659dc8085e2",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}

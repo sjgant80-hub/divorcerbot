@@ -1,0 +1,71 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "a64a3852158324185eddf27b24b30d86eef7ac471dc3a4fa0ec5b659dc8085e2",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 3,
+ "readings": 12,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"Files broken on purpose on every change\" was unclear.",
+   "why": "It now says those files are tested by planting small mistakes in them, in the receipt, the crystal's caption and the parts list; each part's test count and its mistakes-planted tag are separate."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The gate's results are not saved\": what is the gate? (three buyers)",
+   "why": "The receipt and the limits now say the gate is the step that plants small mistakes to test the tests."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Pick the right one\": how do I know which law applies?",
+   "why": "It now says pick the one where you or your spouse habitually live, and ask an adviser if you are not sure."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"It is a drafting aid\" was unclear.",
+   "why": "It now says the analyser helps you write things down, is told to use only the cited cases, and that you check everything it writes."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The two warning cards\": which ones?",
+   "why": "What changed now names them: the safety card and the not-legal-advice notice."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Every detail is still here\" and \"Every part in full. One click opens each\" were vague.",
+   "why": "They now say: the rest of the old page; every part of it in full, press a title to open it."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Point at the crystal\" was unclear.",
+   "why": "The caption now says: move your pointer over the crystal."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Legal terms in the folded parts: McKenzie friend, PODE, CETV, the corporate veil, judicious encouragement, Advocate and LawWorks.",
+   "why": "These are the old page's own words and cited cases, kept word for word one click away; the cases carry their sources in the case library."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Deterministic calculations\" in the full notice.",
+   "why": "It is the old notice, kept word for word one click away; the plain notice in view says it works out sums from the figures you enter."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Build the arguments\" needs inputs explained.",
+   "why": "It is the old case-strategy box's own button; its box lists what to tick and fill in."
+  },
+  {
+   "outcome": "not changed",
+   "point": "The code's version or date.",
+   "why": "Each change is a commit on the public repository; the page does not carry a version number."
+  }
+ ]
+}

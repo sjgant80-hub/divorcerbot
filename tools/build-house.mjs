@@ -56,8 +56,8 @@ const ci = read('.github/workflows/ci.yml');
 const gated = [...ci.matchAll(/witness\.mjs mutate (\S+\.mjs)/g)].map((m) => m[1]);
 const receipts = [
   { n: `<span class="now">${testsAll}</span><span class="was" style="font-size:.42em"> tests</span>`, lab: `of the rules, the dates, the child support sums and the cases. They run on GitHub's machines on every change.`, src: 'divorce.test.mjs', what: 'the tests' },
-  { n: `<span class="now">${gated.length}</span><span class="was" style="font-size:.42em"> files</span>`, lab: `that work out the answers are broken on purpose on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
-  { n: '<span class="wait">0</span>', lab: 'gate results saved here. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
+  { n: `<span class="now">${gated.length}</span><span class="was" style="font-size:.42em"> files</span>`, lab: `that work out the answers are tested by planting small mistakes in them on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
+  { n: '<span class="wait">0</span>', lab: 'gate results saved here. The gate is the step that plants those mistakes. It runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 const PARTS = [
@@ -66,7 +66,7 @@ const PARTS = [
   ['ingest.mjs', 'The reader', 'reads your files on your device: PDFs, pictures and text', 'ingest.test.mjs'],
 ];
 const nOf = (t) => (tests.find(([f]) => f === t) || [, 0])[1];
-const rowsHtml = PARTS.map(([file, nm, line, t], i) => `<div class="srow" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${nOf(t)} tests${gated.includes(file) ? ' · broken on purpose on every change' : ''}</span></div></div>`).join('');
+const rowsHtml = PARTS.map(([file, nm, line, t], i) => `<div class="srow" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${nOf(t)} tests</span>${gated.includes(file) ? '<span class="tag">mistakes planted to test it</span>' : ''}</div></div>`).join('');
 
 const ROLES = [
   ['Someone facing a divorce', 'See if you can apply, work out your dates, and what child support may be, in private, on your own device.'],
@@ -130,7 +130,7 @@ ${kitBlock}
     <p class="lede reveal">divorcerbot helps you check if you can apply, work out your dates, and estimate child maintenance under UK law. It runs on your device, and every rule has its source. It is not a lawyer.</p>
     <p class="sub reveal" id="help-now"><b>If you are in danger:</b> call <b>0808 2000 247</b>, free and open 24/7, or <b>999</b> in an emergency. <a href="#first">More help</a>.</p>
   </div>
-  <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files broken on purpose on every change · point at the crystal</p>
+  <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files tested by planting mistakes · move your pointer over the crystal</p>
 </header>
 
 <div class="wrap"><nav class="jump" aria-label="On this page">${jump}</nav></div>
@@ -175,7 +175,7 @@ ${glassHtml}</div></div>
 <section class="pad" id="built">
   <div class="wrap">
     <p class="kline reveal">How it is built</p>
-    <h2 class="claim reveal">Three small files, one job each. <b>Each one broken on purpose to test its tests.</b></h2>
+    <h2 class="claim reveal">Three small files, one job each. <b>Each one tested by planting mistakes in it.</b></h2>
     <div class="stack reveal">${rowsHtml}</div>
   </div>
 </section>
@@ -195,17 +195,17 @@ ${glassHtml}</div></div>
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It is not legal advice and it is not a lawyer. It cannot know your circumstances.</p>
       <p>The child maintenance figure is an estimate. Confirm it on the official government calculator.</p>
-      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+      <p>The gate is the step that plants small mistakes to test the tests. It runs on every change on GitHub's machines, but its results are not saved in this repository yet, so this page cannot show them.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>The answers are only as good as the figures you enter. Check them.</p>
-      <p>The law differs in England and Wales, Scotland and Northern Ireland. Pick the right one.</p>
-      <p>The optional AI analyser can be wrong. It is a drafting aid, and it is told to use only the cited cases.</p></div></details>
+      <p>The law differs in England and Wales, Scotland and Northern Ireland. Pick the one where you or your spouse habitually live. If you are not sure, ask an adviser before relying on the answer.</p>
+      <p>The optional AI analyser can be wrong. It helps you write things down, and it is told to use only the cited cases. Check everything it writes.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
       <p>What you type stays on your device. The local AI runs in your browser. If you choose your own key for a provider, your data goes only to that provider.</p>
       <p>The code is open under the MIT licence. It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
-      <p>This page was rebuilt to the house standard. Every part of the old page is here, one click away. The two warning cards stay in view.</p>
+      <p>This page was rebuilt to the house standard. Every part of the old page is here, one click away. The safety card and the not-legal-advice notice stay in view.</p>
       <p>The tools, their scripts and the code were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>
@@ -214,8 +214,8 @@ ${glassHtml}</div></div>
 
 <section class="pad alt" id="full">
   <div class="wrap">
-    <p class="kline reveal">Every detail is still here</p>
-    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+    <p class="kline reveal">The rest of the old page</p>
+    <h2 class="claim reveal">Every part of the old page, in full. <b>Press a title to open it.</b></h2>
 ${folds}
   </div>
 </section>
